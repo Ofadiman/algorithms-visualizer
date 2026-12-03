@@ -1,19 +1,11 @@
 import { createRootRoute, HeadContent, Link, Outlet } from '@tanstack/react-router'
 import { ArrowUpRight, Cuboid } from 'lucide-react'
-import { useState } from 'react'
 
-import { DatasetContext, randomValues } from '../algorithms/dataset'
+import { DatasetProvider } from '../components/dataset'
 
 function Shell() {
-  const [dataset, setDataset] = useState(() => ({ values: randomValues(20), version: 0 }))
-
-  function randomize(length: number) {
-    const values = randomValues(length)
-    setDataset((previous) => ({ values, version: previous.version + 1 }))
-  }
-
   return (
-    <DatasetContext value={{ dataset, randomize }}>
+    <DatasetProvider>
       <HeadContent />
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex min-h-17 max-w-[82rem] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
@@ -37,7 +29,7 @@ function Shell() {
         </div>
       </header>
       <Outlet />
-    </DatasetContext>
+    </DatasetProvider>
   )
 }
 

@@ -5,31 +5,47 @@ import { buttonStyle, primaryButtonStyle, selectStyle } from './workbench'
 
 const speeds = [0.5, 1, 2, 4]
 
-export function usePlayback(frameCount: number) {
-  const [index, setIndex] = useState(0)
-  const [running, setRunning] = useState(false)
+export function usePlayback<Frame>(frames: readonly Frame[]) {
+  const [session, setSession] = useState({ frames, index: 0, running: false })
   const [speed, setSpeed] = useState(1)
-  const end = frameCount - 1
+  const current = session.frames === frames ? session : { frames, index: 0, running: false }
+  const { index, running } = current
+  const end = frames.length - 1
   const playing = running && index < end
+
+  if (current !== session) setSession(current)
 
   useEffect(() => {
     if (!playing) return
 
-    const timer = window.setTimeout(() => setIndex(index + 1), 620 / speed)
+    const timer = window.setTimeout(() => {
+      setSession((previous) => {
+        if (previous.frames !== frames || !previous.running) return previous
+        const next = Math.min(previous.index + 1, end)
+        return { frames, index: next, running: next < end }
+      })
+    }, 620 / speed)
     return () => window.clearTimeout(timer)
-  }, [index, playing, speed])
+  }, [frames, index, end, playing, speed])
+
+  if (frames.length === 0) throw new Error('Playback requires at least one frame')
 
   function seek(next: number) {
-    setRunning(false)
-    setIndex(Math.min(end, Math.max(0, next)))
+    setSession({ frames, index: Math.min(end, Math.max(0, Math.trunc(next))), running: false })
   }
 
   function toggle() {
-    if (index === end) setIndex(0)
-    setRunning(!playing)
+    setSession((previous) => {
+      const index = previous.frames === frames ? previous.index : 0
+      return {
+        frames,
+        index: index === end ? 0 : index,
+        running: end > 0 && !(previous.frames === frames && previous.running)
+      }
+    })
   }
 
-  return { index, end, playing, speed, setSpeed, seek, toggle }
+  return { frame: frames[index], index, end, playing, speed, setSpeed, seek, toggle }
 }
 
 export function Playback({ playback }: { playback: ReturnType<typeof usePlayback> }) {
