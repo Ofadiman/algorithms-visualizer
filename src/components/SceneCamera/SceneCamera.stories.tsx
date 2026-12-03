@@ -1,10 +1,10 @@
-import { Canvas } from '@react-three/fiber'
-import preview from '../../../.storybook/preview'
-import { SceneCamera } from './SceneCamera'
-import { cameraProps } from './SceneCamera.fixtures'
+import { Canvas } from "@react-three/fiber";
+import preview from "../../../.storybook/preview";
+import { SceneCamera } from "./SceneCamera";
+import { cameraProps } from "./SceneCamera.fixtures";
 
 const meta = preview.meta({
-  title: 'Visualization/SceneCamera',
+  title: "Visualization/SceneCamera",
   component: SceneCamera,
   args: { ...cameraProps, active: true },
   decorators: [
@@ -20,8 +20,8 @@ const meta = preview.meta({
           <gridHelper />
         </Canvas>
       </div>
-    )
-  ]
-})
+    ),
+  ],
+});
 
-export const Default = meta.story({})
+export const Default = meta.story({});

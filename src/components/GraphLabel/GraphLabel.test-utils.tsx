@@ -1,4 +1,4 @@
-import { vi } from 'vitest'
+import { vi } from "vitest";
 
 export function provideCanvas2D() {
   const context = {
@@ -8,8 +8,8 @@ export function provideCanvas2D() {
     stroke() {},
     fillText() {},
     createLinearGradient() {
-      return { addColorStop() {} }
-    }
-  } as unknown as CanvasRenderingContext2D
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context)
+      return { addColorStop() {} };
+    },
+  } as unknown as CanvasRenderingContext2D;
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(() => context);
 }

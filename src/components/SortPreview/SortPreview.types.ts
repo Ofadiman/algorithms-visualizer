@@ -1,1 +1,1 @@
-export type SortPreviewProps = Record<string, never>
+export type SortPreviewProps = Record<string, never>;

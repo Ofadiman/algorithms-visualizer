@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react'
-import type { SortId, SearchId } from '../../algorithms/catalog'
+import type { ReactNode } from "react";
+import type { SortId, SearchId } from "../../algorithms/catalog";
 
 export interface WorkbenchProps {
-  algorithm: SortId | SearchId
-  children: ReactNode
+  algorithm: SortId | SearchId;
+  children: ReactNode;
 }

@@ -1,1 +1,1 @@
-export type SearchPageProps = Record<string, never>
+export type SearchPageProps = Record<string, never>;

@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
 export interface PlaybackLayoutProps {
-  settings: ReactNode
-  children: ReactNode
+  settings: ReactNode;
+  children: ReactNode;
 }

@@ -1,8 +1,8 @@
-import { Bar } from '../Bar/Bar'
-import type { BarsProps } from './Bars.types'
+import { Bar } from "../Bar/Bar";
+import type { BarsProps } from "./Bars.types";
 
 export function Bars({ values, colors }: BarsProps) {
-  const pitch = 9.5 / values.length
+  const pitch = 9.5 / values.length;
 
   return values.map((value, index) => (
     <Bar
@@ -12,5 +12,5 @@ export function Bars({ values, colors }: BarsProps) {
       height={value * 0.205}
       color={colors[index]}
     />
-  ))
+  ));
 }

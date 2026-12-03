@@ -1,16 +1,16 @@
-import { createFileRoute, notFound } from '@tanstack/react-router'
+import { createFileRoute, notFound } from "@tanstack/react-router";
 
-import { isSearchId, searches } from '../../algorithms/catalog'
-import { SearchPage } from '../../components/SearchPage/SearchPage'
+import { isSearchId, searches } from "../../algorithms/catalog";
+import { SearchPage } from "../../components/SearchPage/SearchPage";
 
-export const Route = createFileRoute('/search/$algorithm')({
+export const Route = createFileRoute("/search/$algorithm")({
   beforeLoad: ({ params }) => {
-    if (!isSearchId(params.algorithm)) throw notFound()
-    return { algorithm: params.algorithm }
+    if (!isSearchId(params.algorithm)) throw notFound();
+    return { algorithm: params.algorithm };
   },
   head: ({ params }) =>
     isSearchId(params.algorithm)
       ? { meta: [{ title: `${searches[params.algorithm].name} · Algorithm Visualizer` }] }
       : {},
-  component: SearchPage
-})
+  component: SearchPage,
+});

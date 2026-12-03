@@ -1,8 +1,8 @@
-import type { Position } from '../../algorithms/graphs'
+import type { Position } from "../../algorithms/graphs";
 
 export interface GraphEdgeProps {
-  from: Position
-  to: Position
-  weight: number
-  onPath: boolean
+  from: Position;
+  to: Position;
+  weight: number;
+  onPath: boolean;
 }

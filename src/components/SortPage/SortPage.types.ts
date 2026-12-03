@@ -1,1 +1,1 @@
-export type SortPageProps = Record<string, never>
+export type SortPageProps = Record<string, never>;

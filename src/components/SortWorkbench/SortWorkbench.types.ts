@@ -1,13 +1,13 @@
-import type { ReactNode } from 'react'
-import type { SortId } from '../../algorithms/catalog'
+import type { ReactNode } from "react";
+import type { SortId } from "../../algorithms/catalog";
 
 export interface SortWorkbenchProps {
-  algorithm: SortId
+  algorithm: SortId;
 }
 export interface DatasetProviderProps {
-  children: ReactNode
+  children: ReactNode;
 }
 export interface DatasetValue {
-  values: readonly number[]
-  randomize(length: number): void
+  values: readonly number[];
+  randomize(length: number): void;
 }

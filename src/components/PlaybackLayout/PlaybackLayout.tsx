@@ -1,4 +1,4 @@
-import type { PlaybackLayoutProps } from './PlaybackLayout.types'
+import type { PlaybackLayoutProps } from "./PlaybackLayout.types";
 
 export function PlaybackLayout({ settings, children }: PlaybackLayoutProps) {
   return (
@@ -6,5 +6,5 @@ export function PlaybackLayout({ settings, children }: PlaybackLayoutProps) {
       {children}
       <div className="order-2 lg:col-start-2 lg:row-start-1">{settings}</div>
     </div>
-  )
+  );
 }

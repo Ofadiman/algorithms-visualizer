@@ -1,12 +1,12 @@
-import { Pause, Play, RotateCcw, StepBack, StepForward } from 'lucide-react'
-import { buttonStyle, primaryButtonStyle, selectStyle } from '../Workbench/Workbench.constants'
-import { speeds } from './Playback.constants'
-import { messages } from './Playback.i18n'
-import type { PlaybackProps } from './Playback.types'
+import { Pause, Play, RotateCcw, StepBack, StepForward } from "lucide-react";
+import { buttonStyle, primaryButtonStyle, selectStyle } from "../Workbench/Workbench.constants";
+import { speeds } from "./Playback.constants";
+import { messages } from "./Playback.i18n";
+import type { PlaybackProps } from "./Playback.types";
 
 export function Playback({ playback }: PlaybackProps) {
-  const { index, end, playing, speed, setSpeed, seek, toggle } = playback
-  const label = playing ? messages.pause : index === end ? messages.replay : messages.play
+  const { index, end, playing, speed, setSpeed, seek, toggle } = playback;
+  const label = playing ? messages.pause : index === end ? messages.replay : messages.play;
 
   return (
     <div className="border-t border-line bg-white p-4 sm:px-5">
@@ -35,7 +35,12 @@ export function Playback({ playback }: PlaybackProps) {
         >
           <StepForward size={16} aria-hidden="true" />
         </button>
-        <button className={buttonStyle} disabled={index === 0 && !playing} onClick={() => seek(0)} type="button">
+        <button
+          className={buttonStyle}
+          disabled={index === 0 && !playing}
+          onClick={() => seek(0)}
+          type="button"
+        >
           <RotateCcw size={15} aria-hidden="true" />
           {messages.reset}
         </button>
@@ -65,8 +70,10 @@ export function Playback({ playback }: PlaybackProps) {
           value={index}
           onChange={(event) => seek(Number(event.currentTarget.value))}
         />
-        <span className="shrink-0 font-mono text-xs font-medium text-muted">{messages.stepCount(index, end)}</span>
+        <span className="shrink-0 font-mono text-xs font-medium text-muted">
+          {messages.stepCount(index, end)}
+        </span>
       </div>
     </div>
-  )
+  );
 }

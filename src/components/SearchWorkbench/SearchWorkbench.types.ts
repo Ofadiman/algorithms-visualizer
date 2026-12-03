@@ -1,5 +1,5 @@
-import type { SearchId } from '../../algorithms/catalog'
+import type { SearchId } from "../../algorithms/catalog";
 
 export interface SearchWorkbenchProps {
-  algorithm: SearchId
+  algorithm: SearchId;
 }

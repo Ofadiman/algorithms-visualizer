@@ -1,4 +1,4 @@
-import type { PanelProps } from './Panel.types'
+import type { PanelProps } from "./Panel.types";
 
 export function Panel({ title, children }: PanelProps) {
   return (
@@ -6,5 +6,5 @@ export function Panel({ title, children }: PanelProps) {
       <h2 className="mb-3 font-display text-lg font-bold tracking-tight">{title}</h2>
       {children}
     </section>
-  )
+  );
 }

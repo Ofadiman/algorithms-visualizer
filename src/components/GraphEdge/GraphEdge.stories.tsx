@@ -1,10 +1,10 @@
-import { Canvas } from '@react-three/fiber'
-import preview from '../../../.storybook/preview'
-import { GraphEdge } from './GraphEdge'
-import { graphEdgeProps } from './GraphEdge.fixtures'
+import { Canvas } from "@react-three/fiber";
+import preview from "../../../.storybook/preview";
+import { GraphEdge } from "./GraphEdge";
+import { graphEdgeProps } from "./GraphEdge.fixtures";
 
 const meta = preview.meta({
-  title: 'Visualization/GraphEdge',
+  title: "Visualization/GraphEdge",
   component: GraphEdge,
   args: graphEdgeProps,
   decorators: [
@@ -15,9 +15,9 @@ const meta = preview.meta({
           <Story />
         </Canvas>
       </div>
-    )
-  ]
-})
+    ),
+  ],
+});
 
-export const Default = meta.story({})
-export const OnPath = meta.story({ args: { onPath: true } })
+export const Default = meta.story({});
+export const OnPath = meta.story({ args: { onPath: true } });

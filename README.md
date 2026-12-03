@@ -31,6 +31,8 @@ Install the pinned tools with `mise install`, then run `pnpm install --frozen-lo
 
 Run `pnpm test`, `pnpm check-types`, and `pnpm lint` to check changes. `pnpm build` creates the application build.
 
+Run `pnpm format` to format files with Oxfmt's default settings, or `pnpm format:check` to check formatting without changing files. CI checks formatting with the same command.
+
 Run `pnpm storybook` to explore component states and interactions at `http://localhost:6006`. `pnpm build-storybook` creates a static Storybook in `storybook-static/`.
 
 React components follow the file responsibilities in [AGENTS.md](AGENTS.md). Each component lives in `src/components/Component/` and is imported directly from `Component.tsx`.

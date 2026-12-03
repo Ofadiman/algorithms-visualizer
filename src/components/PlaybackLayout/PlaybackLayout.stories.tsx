@@ -1,10 +1,10 @@
-import preview from '../../../.storybook/preview'
-import { PlaybackLayout } from './PlaybackLayout'
+import preview from "../../../.storybook/preview";
+import { PlaybackLayout } from "./PlaybackLayout";
 
 const meta = preview.meta({
-  title: 'Workbench/PlaybackLayout',
+  title: "Workbench/PlaybackLayout",
   component: PlaybackLayout,
-  args: { settings: 'Settings', children: 'Playback stage' }
-})
+  args: { settings: "Settings", children: "Playback stage" },
+});
 
-export const Default = meta.story({})
+export const Default = meta.story({});

@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
 export interface PanelProps {
-  title: string
-  children: ReactNode
+  title: string;
+  children: ReactNode;
 }

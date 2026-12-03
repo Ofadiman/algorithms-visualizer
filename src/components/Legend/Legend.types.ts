@@ -1,3 +1,3 @@
 export interface LegendProps {
-  items: readonly (readonly [string, string])[]
+  items: readonly (readonly [string, string])[];
 }

@@ -1,25 +1,27 @@
-import { Scene } from '../Scene/Scene'
-import { GraphEdge } from '../GraphEdge/GraphEdge'
-import { GraphLabel } from '../GraphLabel/GraphLabel'
-import { graphColors } from './GraphScene.constants'
-import { messages } from './GraphScene.i18n'
-import type { GraphSceneProps } from './GraphScene.types'
+import { Scene } from "../Scene/Scene";
+import { GraphEdge } from "../GraphEdge/GraphEdge";
+import { GraphLabel } from "../GraphLabel/GraphLabel";
+import { graphColors } from "./GraphScene.constants";
+import { messages } from "./GraphScene.i18n";
+import type { GraphSceneProps } from "./GraphScene.types";
 
 export function GraphScene({ graph, start, goal, frame }: GraphSceneProps) {
-  const positions = new Map(graph.nodes.map(({ id, position }) => [id, position]))
+  const positions = new Map(graph.nodes.map(({ id, position }) => [id, position]));
 
   function nodeColor(id: string) {
-    if (frame.path.includes(id)) return graphColors.path
-    if (id === frame.active) return graphColors.active
-    if (frame.frontier.includes(id)) return graphColors.frontier
-    if (frame.visited.includes(id)) return graphColors.visited
-    return graphColors.default
+    if (frame.path.includes(id)) return graphColors.path;
+    if (id === frame.active) return graphColors.active;
+    if (frame.frontier.includes(id)) return graphColors.frontier;
+    if (frame.visited.includes(id)) return graphColors.visited;
+    return graphColors.default;
   }
 
   function isPathEdge(from: string, to: string) {
     return frame.path.some(
-      (id, index) => (id === from && frame.path[index + 1] === to) || (id === to && frame.path[index + 1] === from)
-    )
+      (id, index) =>
+        (id === from && frame.path[index + 1] === to) ||
+        (id === to && frame.path[index + 1] === from),
+    );
   }
 
   return (
@@ -41,13 +43,19 @@ export function GraphScene({ graph, start, goal, frame }: GraphSceneProps) {
         />
       ))}
       {graph.nodes.map(({ id, position }) => {
-        const color = nodeColor(id)
-        const focused = id === start || id === goal || id === frame.active || frame.path.includes(id)
+        const color = nodeColor(id);
+        const focused =
+          id === start || id === goal || id === frame.active || frame.path.includes(id);
         return (
           <group key={id} position={[...position]}>
             <mesh>
               <sphereGeometry args={[focused ? 0.34 : 0.27, 28, 18]} />
-              <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.16} roughness={0.38} />
+              <meshStandardMaterial
+                color={color}
+                emissive={color}
+                emissiveIntensity={0.16}
+                roughness={0.38}
+              />
             </mesh>
             <GraphLabel
               text={id}
@@ -57,8 +65,8 @@ export function GraphScene({ graph, start, goal, frame }: GraphSceneProps) {
               size={26}
             />
           </group>
-        )
+        );
       })}
     </Scene>
-  )
+  );
 }

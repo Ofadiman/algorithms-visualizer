@@ -1,5 +1,5 @@
-import { messages } from './Legend.i18n'
-import type { LegendProps } from './Legend.types'
+import { messages } from "./Legend.i18n";
+import type { LegendProps } from "./Legend.types";
 
 export function Legend({ items }: LegendProps) {
   return (
@@ -14,5 +14,5 @@ export function Legend({ items }: LegendProps) {
         </li>
       ))}
     </ul>
-  )
+  );
 }

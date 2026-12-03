@@ -1,6 +1,6 @@
-import { Link } from '@tanstack/react-router'
-import { messages } from './MissingAlgorithm.i18n'
-import type { MissingAlgorithmProps } from './MissingAlgorithm.types'
+import { Link } from "@tanstack/react-router";
+import { messages } from "./MissingAlgorithm.i18n";
+import type { MissingAlgorithmProps } from "./MissingAlgorithm.types";
 
 export function MissingAlgorithm(_props: MissingAlgorithmProps) {
   return (
@@ -10,5 +10,5 @@ export function MissingAlgorithm(_props: MissingAlgorithmProps) {
         {messages.browse}
       </Link>
     </main>
-  )
+  );
 }

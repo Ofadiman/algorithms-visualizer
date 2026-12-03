@@ -1,21 +1,35 @@
-import { Canvas } from '@react-three/fiber'
-import { Move3D } from 'lucide-react'
-import { SceneBoundary } from '../SceneBoundary/SceneBoundary'
-import { SceneCamera } from '../SceneCamera/SceneCamera'
-import { useScene } from './Scene.hooks'
-import { messages } from './Scene.i18n'
-import type { SceneProps } from './Scene.types'
+import { Canvas } from "@react-three/fiber";
+import { Move3D } from "lucide-react";
+import { SceneBoundary } from "../SceneBoundary/SceneBoundary";
+import { SceneCamera } from "../SceneCamera/SceneCamera";
+import { useScene } from "./Scene.hooks";
+import { messages } from "./Scene.i18n";
+import type { SceneProps } from "./Scene.types";
 
-export function Scene({ children, label, position, target, width, height, className, badge }: SceneProps) {
-  const { controls, hint, touch, rotating, setRotating, active, moveCamera } = useScene()
+export function Scene({
+  children,
+  label,
+  position,
+  target,
+  width,
+  height,
+  className,
+  badge,
+}: SceneProps) {
+  const { controls, hint, touch, rotating, setRotating, active, moveCamera } = useScene();
   const fallback = (
-    <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-slate-200">{messages.webgl}</p>
-  )
+    <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-slate-200">
+      {messages.webgl}
+    </p>
+  );
 
   return (
     <SceneBoundary
       fallback={
-        <figure className={`scene relative isolate overflow-hidden ${className}`} aria-label={label}>
+        <figure
+          className={`scene relative isolate overflow-hidden ${className}`}
+          aria-label={label}
+        >
           {fallback}
         </figure>
       }
@@ -46,7 +60,7 @@ export function Scene({ children, label, position, target, width, height, classN
           <ambientLight intensity={0.75} />
           <directionalLight position={[-4, 9, 7]} intensity={2.8} color="#e0ecff" />
           <directionalLight position={[8, 3, -5]} intensity={2} color="#7667ff" />
-          <gridHelper args={[38, 34, '#303967', '#303967']} position={[0, -0.05, 0]} />
+          <gridHelper args={[38, 34, "#303967", "#303967"]} position={[0, -0.05, 0]} />
           {children}
         </Canvas>
         {badge && <div className="pointer-events-none absolute top-4 left-4">{badge}</div>}
@@ -70,5 +84,5 @@ export function Scene({ children, label, position, target, width, height, classN
         </figcaption>
       </figure>
     </SceneBoundary>
-  )
+  );
 }

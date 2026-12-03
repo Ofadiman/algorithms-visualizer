@@ -1,10 +1,10 @@
-import { Canvas } from '@react-three/fiber'
-import preview from '../../../.storybook/preview'
-import { GraphLabel } from './GraphLabel'
-import { graphLabelProps } from './GraphLabel.fixtures'
+import { Canvas } from "@react-three/fiber";
+import preview from "../../../.storybook/preview";
+import { GraphLabel } from "./GraphLabel";
+import { graphLabelProps } from "./GraphLabel.fixtures";
 
 const meta = preview.meta({
-  title: 'Visualization/GraphLabel',
+  title: "Visualization/GraphLabel",
   component: GraphLabel,
   args: graphLabelProps,
   decorators: [
@@ -15,9 +15,9 @@ const meta = preview.meta({
           <Story />
         </Canvas>
       </div>
-    )
-  ]
-})
+    ),
+  ],
+});
 
-export const Default = meta.story({})
-export const StartAndGoal = meta.story({ args: { secondColor: '#ffa8d7' } })
+export const Default = meta.story({});
+export const StartAndGoal = meta.story({ args: { secondColor: "#ffa8d7" } });

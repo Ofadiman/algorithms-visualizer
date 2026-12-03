@@ -1,10 +1,10 @@
-import { Canvas } from '@react-three/fiber'
-import preview from '../../../.storybook/preview'
-import { Bar } from './Bar'
-import { barProps } from './Bar.fixtures'
+import { Canvas } from "@react-three/fiber";
+import preview from "../../../.storybook/preview";
+import { Bar } from "./Bar";
+import { barProps } from "./Bar.fixtures";
 
 const meta = preview.meta({
-  title: 'Visualization/Bar',
+  title: "Visualization/Bar",
   component: Bar,
   args: barProps,
   decorators: [
@@ -15,9 +15,9 @@ const meta = preview.meta({
           <Story />
         </Canvas>
       </div>
-    )
-  ]
-})
+    ),
+  ],
+});
 
-export const Default = meta.story({})
-export const Taller = meta.story({ args: { height: 5 } })
+export const Default = meta.story({});
+export const Taller = meta.story({ args: { height: 5 } });

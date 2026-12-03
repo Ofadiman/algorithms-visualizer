@@ -1,8 +1,8 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme {
-  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
-  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
   --color-ink: #171b33;
   --color-muted: #566178;
   --color-paper: #f7f8fc;
@@ -33,7 +33,7 @@
     cursor: default;
   }
 
-  input[type='range'] {
+  input[type="range"] {
     accent-color: var(--color-accent);
   }
 }

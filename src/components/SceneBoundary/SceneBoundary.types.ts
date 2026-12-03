@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
 export interface SceneBoundaryProps {
-  children: ReactNode
-  fallback: ReactNode
+  children: ReactNode;
+  fallback: ReactNode;
 }
 export interface SceneBoundaryState {
-  failed: boolean
+  failed: boolean;
 }

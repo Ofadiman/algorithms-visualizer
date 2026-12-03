@@ -1,11 +1,11 @@
-import preview from '../../../.storybook/preview'
-import { SortPage } from './SortPage'
+import preview from "../../../.storybook/preview";
+import { SortPage } from "./SortPage";
 
 const meta = preview.meta({
-  title: 'Pages/SortPage',
+  title: "Pages/SortPage",
   component: SortPage,
   args: {},
-  parameters: { routerPath: '/sort/bubble-sort' }
-})
+  parameters: { routerPath: "/sort/bubble-sort" },
+});
 
-export const Default = meta.story({})
+export const Default = meta.story({});

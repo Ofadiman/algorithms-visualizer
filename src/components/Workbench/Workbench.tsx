@@ -1,16 +1,19 @@
-import { Link } from '@tanstack/react-router'
-import { ChevronRight } from 'lucide-react'
-import { searches, sorts } from '../../algorithms/catalog'
-import { selectStyle } from './Workbench.constants'
-import { useWorkbench } from './Workbench.hooks'
-import { messages } from './Workbench.i18n'
-import type { WorkbenchProps } from './Workbench.types'
+import { Link } from "@tanstack/react-router";
+import { ChevronRight } from "lucide-react";
+import { searches, sorts } from "../../algorithms/catalog";
+import { selectStyle } from "./Workbench.constants";
+import { useWorkbench } from "./Workbench.hooks";
+import { messages } from "./Workbench.i18n";
+import type { WorkbenchProps } from "./Workbench.types";
 
 export function Workbench({ algorithm, children }: WorkbenchProps) {
-  const { heading, sorting, details, changeAlgorithm } = useWorkbench(algorithm)
+  const { heading, sorting, details, changeAlgorithm } = useWorkbench(algorithm);
   return (
     <main className="mx-auto max-w-[82rem] px-5 pt-6 pb-12 sm:px-8 lg:px-12">
-      <nav aria-label={messages.breadcrumb} className="mb-4 flex items-center gap-2 text-sm font-medium text-muted">
+      <nav
+        aria-label={messages.breadcrumb}
+        className="mb-4 flex items-center gap-2 text-sm font-medium text-muted"
+      >
         <Link to="/" className="hover:text-accent">
           {messages.algorithms}
         </Link>
@@ -56,5 +59,5 @@ export function Workbench({ algorithm, children }: WorkbenchProps) {
       </div>
       {children}
     </main>
-  )
+  );
 }

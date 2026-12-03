@@ -4,5 +4,5 @@ export const cameraProps = {
   target: [0, 0, 0],
   controls: null,
   active: false,
-  touch: false
-} as const
+  touch: false,
+} as const;

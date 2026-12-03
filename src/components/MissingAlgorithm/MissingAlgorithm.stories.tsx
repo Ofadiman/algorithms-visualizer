@@ -1,6 +1,10 @@
-import preview from '../../../.storybook/preview'
-import { MissingAlgorithm } from './MissingAlgorithm'
+import preview from "../../../.storybook/preview";
+import { MissingAlgorithm } from "./MissingAlgorithm";
 
-const meta = preview.meta({ title: 'Pages/MissingAlgorithm', component: MissingAlgorithm, args: {} })
+const meta = preview.meta({
+  title: "Pages/MissingAlgorithm",
+  component: MissingAlgorithm,
+  args: {},
+});
 
-export const Default = meta.story(() => <MissingAlgorithm />)
+export const Default = meta.story(() => <MissingAlgorithm />);

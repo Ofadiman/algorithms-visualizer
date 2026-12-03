@@ -1,1 +1,1 @@
-export type MissingAlgorithmProps = Record<never, never>
+export type MissingAlgorithmProps = Record<never, never>;

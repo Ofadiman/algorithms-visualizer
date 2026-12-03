@@ -1,1 +1,1 @@
-export type ShellProps = Record<string, never>
+export type ShellProps = Record<string, never>;

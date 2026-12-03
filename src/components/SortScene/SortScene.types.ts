@@ -1,5 +1,5 @@
-import type { SortFrame } from '../../algorithms/sort'
+import type { SortFrame } from "../../algorithms/sort";
 
 export interface SortSceneProps {
-  frame: SortFrame
+  frame: SortFrame;
 }

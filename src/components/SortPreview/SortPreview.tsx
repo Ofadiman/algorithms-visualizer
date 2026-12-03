@@ -1,21 +1,21 @@
-import { Bars } from '../Bars/Bars'
-import { Scene } from '../Scene/Scene'
-import { messages } from './SortPreview.i18n'
-import type { SortPreviewProps } from './SortPreview.types'
+import { Bars } from "../Bars/Bars";
+import { Scene } from "../Scene/Scene";
+import { messages } from "./SortPreview.i18n";
+import type { SortPreviewProps } from "./SortPreview.types";
 
-const previewValues = [7, 11, 9, 14, 10, 16, 13, 19, 16, 20]
+const previewValues = [7, 11, 9, 14, 10, 16, 13, 19, 16, 20];
 const previewColors = [
-  '#6965e8',
-  '#8285f9',
-  '#7772f1',
-  '#a084ff',
-  '#8082ff',
-  '#8e7aff',
-  '#70a4ff',
-  '#6ad9f2',
-  '#789bff',
-  '#b099ff'
-]
+  "#6965e8",
+  "#8285f9",
+  "#7772f1",
+  "#a084ff",
+  "#8082ff",
+  "#8e7aff",
+  "#70a4ff",
+  "#6ad9f2",
+  "#789bff",
+  "#b099ff",
+];
 
 export function SortPreview(_props: SortPreviewProps) {
   return (
@@ -35,5 +35,5 @@ export function SortPreview(_props: SortPreviewProps) {
     >
       <Bars values={previewValues} colors={previewColors} />
     </Scene>
-  )
+  );
 }
