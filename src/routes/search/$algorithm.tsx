@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
 import { isSearchId, searches } from '../../algorithms/catalog'
-import { SearchWorkbench } from '../../components/search-workbench'
+import { SearchPage } from '../../components/SearchPage/SearchPage'
 
 export const Route = createFileRoute('/search/$algorithm')({
   beforeLoad: ({ params }) => {
@@ -14,8 +14,3 @@ export const Route = createFileRoute('/search/$algorithm')({
       : {},
   component: SearchPage
 })
-
-function SearchPage() {
-  const { algorithm } = Route.useRouteContext()
-  return <SearchWorkbench algorithm={algorithm} />
-}

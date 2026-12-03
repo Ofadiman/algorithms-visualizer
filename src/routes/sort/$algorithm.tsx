@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
 import { isSortId, sorts } from '../../algorithms/catalog'
-import { SortWorkbench } from '../../components/sort-workbench'
+import { SortPage } from '../../components/SortPage/SortPage'
 
 export const Route = createFileRoute('/sort/$algorithm')({
   beforeLoad: ({ params }) => {
@@ -12,8 +12,3 @@ export const Route = createFileRoute('/sort/$algorithm')({
     isSortId(params.algorithm) ? { meta: [{ title: `${sorts[params.algorithm].name} · Algorithm Visualizer` }] } : {},
   component: SortPage
 })
-
-function SortPage() {
-  const { algorithm } = Route.useRouteContext()
-  return <SortWorkbench algorithm={algorithm} />
-}

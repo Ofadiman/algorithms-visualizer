@@ -132,3 +132,5 @@ terraform.tfstate
 terraform.tfstate.backup
 
 /src/routeTree.gen.ts
+
+storybook-static/

@@ -24,3 +24,13 @@ Bubble Sort highlights the two bars it’s comparing. The counters show the comp
 On the weighted detour graph, Dijkstra’s Algorithm reaches the goal in four edges at a total cost of six.
 
 ![Dijkstra’s Algorithm showing the lowest-cost path in green, with the visit order and total cost beside it](docs/screenshots/dijkstra.webp)
+
+## Development
+
+Install the pinned tools with `mise install`, then run `pnpm install --frozen-lockfile` and `pnpm dev`.
+
+Run `pnpm test`, `pnpm check-types`, and `pnpm lint` to check changes. `pnpm build` creates the application build.
+
+Run `pnpm storybook` to explore component states and interactions at `http://localhost:6006`. `pnpm build-storybook` creates a static Storybook in `storybook-static/`.
+
+React components follow the file responsibilities in [AGENTS.md](AGENTS.md). Each component lives in `src/components/Component/` and is imported directly from `Component.tsx`.
