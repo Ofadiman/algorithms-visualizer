@@ -4,18 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "start": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "format": "oxfmt",
+    "dev": "vite",
     "format:check": "oxfmt --check",
-    "check-types": "tsr generate && tsc --noEmit",
-    "lint": "oxlint --react-plugin src vite.config.ts vitest.config.ts .storybook",
+    "format:fix": "oxfmt --write",
+    "lint:check": "oxlint --react-plugin src vite.config.ts vitest.config.ts .storybook",
+    "lint:fix": "oxlint --fix --react-plugin src vite.config.ts vitest.config.ts .storybook",
+    "preview": "vite preview",
+    "storybook:build": "storybook build",
+    "storybook:dev": "storybook dev --port 6006",
     "test": "vitest run",
-    "test-ci": "vitest run",
-    "storybook": "storybook dev --port 6006",
-    "build-storybook": "storybook build"
+    "types:check": "tsr generate && tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",

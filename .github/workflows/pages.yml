@@ -20,12 +20,12 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
       - run: mise exec -- pnpm install --frozen-lockfile
-      - run: mise exec -- pnpm format:check
-      - run: mise exec -- pnpm lint
-      - run: mise exec -- pnpm check-types
-      - run: mise exec -- pnpm test
-      - run: mise exec -- pnpm build
-      - run: mise exec -- pnpm build-storybook
+      - run: mise exec -- pnpm oxfmt:check
+      - run: mise exec -- pnpm oxlint:check
+      - run: mise exec -- pnpm typescript:check
+      - run: mise exec -- pnpm vitest
+      - run: mise exec -- pnpm vite:build
+      - run: mise exec -- pnpm storybook:build
       - uses: actions/upload-pages-artifact@v5.0.0
         if: github.ref == 'refs/heads/main'
         with:
