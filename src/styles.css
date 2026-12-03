@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --color-ink: #171b33;
+  --color-muted: #566178;
+  --color-paper: #f7f8fc;
+  --color-line: #e1e5ef;
+  --color-accent: #4746d9;
+  --color-accent-dark: #3735b6;
+}
+
+@layer base {
+  body {
+    min-width: 320px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  button:enabled,
+  select:enabled {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  input[type='range'] {
+    accent-color: var(--color-accent);
+  }
+}
+
+.scene {
+  background: radial-gradient(ellipse at 48% 18%, #27336a 0%, #192143 43%, #11152d 90%);
+}

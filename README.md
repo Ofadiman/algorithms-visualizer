@@ -1,14 +1,28 @@
-# Algorithms Visualizer
+# Algorithm Visualizer
 
-An application that allows you to visualize algorithms in 3d. Currently available algorithms are:
+Explore [ten classic algorithms in 3D](https://ofadiman.github.io/algorithms-visualizer/). Play, pause, step through, or rewind each run. Drag the scene to rotate it.
 
-- [Bubble sort](https://algorithms.ofadiman.com/)
+- **Sorting**. Quick Sort, Merge Sort, Heap Sort, Insertion Sort, Selection Sort, and Bubble Sort share one randomized dataset so you can compare them on the same input.
+- **Graph search**. Breadth-First Search, Depth-First Search, Dijkstra’s Algorithm, and A* Search run on weighted graph presets. Choose a start and goal, then follow the frontier, visit order, and final path.
 
-## Objectives
+## Develop
 
-- [x] Frontend
-  - [x] Learn how to create 3d objects in the browser.
-  - [x] Learn how to animate motion in 3d space.
-- [x] DevOps
-  - [x] Learn how to create a CI/CD pipeline for SPA frontend applications using CircleCI.
-  - [x] Learn how to create an infrastructure on AWS that allows to host SPA applications.
+Install [mise](https://mise.jdx.dev/), then run:
+
+```sh
+mise trust
+mise install
+mise exec -- pnpm install --frozen-lockfile
+mise exec -- pnpm dev
+```
+
+Vite serves the app at `/algorithms-visualizer/`. TanStack Router generates the route tree from `src/routes`.
+
+```sh
+mise exec -- pnpm lint
+mise exec -- pnpm check-types
+mise exec -- pnpm test
+mise exec -- pnpm build
+```
+
+GitHub Actions runs these checks on pull requests and pushes to `main`. Successful builds on `main` publish to GitHub Pages. Algorithm links use hash routing so they can be opened directly or refreshed on Pages.
