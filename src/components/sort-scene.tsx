@@ -36,7 +36,7 @@ function Bar({ x, width, height, color }: { x: number; width: number; height: nu
   useFrame((_, delta) => {
     if (!mesh.current) return
 
-    const nextHeight = MathUtils.damp(mesh.current.scale.y, height, 19, delta)
+    const nextHeight = MathUtils.damp(mesh.current.scale.y, height, 19, Math.min(delta, 1 / 30))
     const settled = reducedMotion || Math.abs(nextHeight - height) < 0.004
     const scale = settled ? height : nextHeight
     mesh.current.scale.y = scale

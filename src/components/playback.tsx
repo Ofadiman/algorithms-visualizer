@@ -1,7 +1,7 @@
 import { Pause, Play, RotateCcw, StepBack, StepForward } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { buttonStyle, selectStyle } from './workbench'
+import { buttonStyle, primaryButtonStyle, selectStyle } from './workbench'
 
 const speeds = [0.5, 1, 2, 4]
 
@@ -39,11 +39,7 @@ export function Playback({ playback }: { playback: ReturnType<typeof usePlayback
   return (
     <div className="border-t border-line bg-white p-4 sm:px-5">
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          className={`${buttonStyle} min-w-24 border-accent bg-accent text-white hover:border-accent-dark hover:bg-accent-dark`}
-          onClick={toggle}
-          type="button"
-        >
+        <button className={`${primaryButtonStyle} min-w-24`} onClick={toggle} type="button">
           {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
           {label}
         </button>

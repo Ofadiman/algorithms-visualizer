@@ -18,7 +18,7 @@ export const graphColors = {
 
 const up = new Vector3(0, 1, 0)
 
-function makeLabel(text: string, color: string) {
+function makeLabel(text: string, color: string, secondColor?: string) {
   const canvas = document.createElement('canvas')
   canvas.width = 96
   canvas.height = 80
@@ -28,7 +28,10 @@ function makeLabel(text: string, color: string) {
   context.roundRect(3, 3, 90, 74, 18)
   context.fillStyle = '#171d37'
   context.fill()
-  context.strokeStyle = color
+  const border = context.createLinearGradient(0, 0, canvas.width, 0)
+  border.addColorStop(0.5, color)
+  border.addColorStop(0.5, secondColor ?? color)
+  context.strokeStyle = border
   context.lineWidth = 4
   context.stroke()
   context.fillStyle = '#f3f6ff'
@@ -45,22 +48,25 @@ function makeLabel(text: string, color: string) {
 function GraphLabel({
   text,
   color,
+  secondColor,
   position,
   size
 }: {
   text: string
   color: string
+  secondColor?: string
   position: Position
   size: number
 }) {
   const sprite = useRef<Sprite>(null)
-  const texture = useMemo(() => makeLabel(text, color), [text, color])
+  const texture = useMemo(() => makeLabel(text, color, secondColor), [text, color, secondColor])
 
   useEffect(() => () => texture.dispose(), [texture])
 
   useFrame(({ camera }) => {
     if (sprite.current && camera instanceof OrthographicCamera) {
-      sprite.current.scale.set(size / camera.zoom, (size / camera.zoom) * (80 / 96), 1)
+      const labelWidth = size / Math.max(camera.zoom, 36)
+      sprite.current.scale.set(labelWidth, labelWidth * (80 / 96), 1)
     }
   })
 
@@ -112,8 +118,6 @@ export function GraphScene({
   function nodeColor(id: string) {
     if (frame.path.includes(id)) return graphColors.path
     if (id === frame.active) return graphColors.active
-    if (id === start) return graphColors.start
-    if (id === goal) return graphColors.goal
     if (frame.frontier.includes(id)) return graphColors.frontier
     if (frame.visited.includes(id)) return graphColors.visited
     return graphColors.default
@@ -152,7 +156,13 @@ export function GraphScene({
               <sphereGeometry args={[focused ? 0.34 : 0.27, 28, 18]} />
               <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.16} roughness={0.38} />
             </mesh>
-            <GraphLabel text={id} color={color} position={[0, 0.62, 0]} size={26} />
+            <GraphLabel
+              text={id}
+              color={id === start ? graphColors.start : id === goal ? graphColors.goal : color}
+              secondColor={id === start && id === goal ? graphColors.goal : undefined}
+              position={[0, 0.62, 0]}
+              size={26}
+            />
           </group>
         )
       })}

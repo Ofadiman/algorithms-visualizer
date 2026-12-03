@@ -8,8 +8,8 @@ import { Playback, usePlayback } from './playback'
 import { Legend, Panel, PlaybackLayout, Workbench, playbackStage, selectStyle } from './workbench'
 
 const legend = [
-  ['Start', graphColors.start],
-  ['Goal', graphColors.goal],
+  ['Start label', graphColors.start],
+  ['Goal label', graphColors.goal],
   ['Frontier', graphColors.frontier],
   ['Visiting', graphColors.active],
   ['Visited', graphColors.visited],
@@ -137,6 +137,20 @@ export function SearchWorkbench({ algorithm }: { algorithm: SearchId }) {
                 ? 'Numbers on edges show the cost of traversing them.'
                 : 'This search treats every edge as one step.'}
             </p>
+            <details className="mt-3 rounded-lg bg-paper px-3 py-2 text-xs text-muted">
+              <summary className="cursor-pointer font-semibold text-ink">Edges and weights</summary>
+              <dl className="mt-2 grid grid-cols-2 gap-1.5">
+                {graph.edges.map(({ from, to, weight }) => (
+                  <div key={`${from}-${to}`} className="flex justify-between gap-2 rounded-md bg-white px-2 py-1">
+                    <dt>
+                      {from} to {to}
+                      <span className="sr-only"> weight</span>
+                    </dt>
+                    <dd className="font-mono">{weight}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
             <p className="mt-3 border-t border-line pt-3 font-mono text-xs font-semibold text-accent-dark">
               {searches[algorithm].measure}
             </p>

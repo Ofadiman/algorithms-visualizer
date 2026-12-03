@@ -33,6 +33,14 @@ it('Dijkstra and A* find the longer route with the lowest total cost', () => {
   }
 })
 
+it('A* uses the estimate to reach the goal before exploring a detour', () => {
+  const aStar = traceSearch('a-star', detour, 'A', 'F').at(-1)
+  const dijkstra = traceSearch('dijkstra', detour, 'A', 'F').at(-1)
+
+  expect(aStar?.visited).toEqual(['A', 'D', 'E', 'G', 'F'])
+  expect(dijkstra?.visited).toEqual(['A', 'D', 'E', 'G', 'C', 'F'])
+})
+
 it('A* matches Dijkstra for every pair of nodes in the presets', () => {
   for (const graph of Object.values(graphs)) {
     for (const { id: start } of graph.nodes) {

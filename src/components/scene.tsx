@@ -1,10 +1,34 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useThree } from '@react-three/fiber'
 import { Move3D } from 'lucide-react'
-import { Component, useLayoutEffect, type ReactNode } from 'react'
-import { OrthographicCamera } from 'three'
+import {
+  Component,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ComponentRef,
+  type KeyboardEvent,
+  type ReactNode,
+  type Ref
+} from 'react'
+import { MathUtils, OrthographicCamera } from 'three'
 
 import type { Position } from '../algorithms/graphs'
+
+type Orbit = ComponentRef<typeof OrbitControls>
+
+const touchQuery = '(pointer: coarse)'
+
+function subscribeToPointer(onChange: () => void) {
+  const query = window.matchMedia(touchQuery)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
+const hasTouchPointer = () => window.matchMedia(touchQuery).matches
 
 class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
   state = { failed: false }
@@ -18,20 +42,59 @@ class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   }
 }
 
-function FitCamera({ width, height }: { width: number; height: number }) {
+function SceneCamera({
+  width,
+  height,
+  target,
+  controls,
+  active,
+  touch
+}: {
+  width: number
+  height: number
+  target: Position
+  controls: Ref<Orbit>
+  active: boolean
+  touch: boolean
+}) {
   const get = useThree((state) => state.get)
   const { width: canvasWidth, height: canvasHeight } = useThree((state) => state.size)
+  const fitZoom = Math.min(canvasWidth / width, canvasHeight / height)
+  const [x, y, z] = target
+
+  useLayoutEffect(() => {
+    const { camera } = get()
+    camera.lookAt(x, y, z)
+  }, [get, x, y, z])
 
   useLayoutEffect(() => {
     const { camera, invalidate } = get()
     if (!(camera instanceof OrthographicCamera)) return
 
-    camera.zoom = Math.min(canvasWidth / width, canvasHeight / height)
+    camera.zoom = fitZoom
     camera.updateProjectionMatrix()
     invalidate()
-  }, [get, canvasWidth, canvasHeight, width, height])
+  }, [fitZoom, get])
 
-  return null
+  useEffect(() => {
+    const { gl, invalidate } = get()
+    const resume = () => invalidate()
+    gl.domElement.addEventListener('webglcontextrestored', resume)
+    return () => gl.domElement.removeEventListener('webglcontextrestored', resume)
+  }, [get])
+
+  return active ? (
+    <OrbitControls
+      ref={controls}
+      target={[x, y, z]}
+      enablePan={false}
+      enableDamping={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+      enableZoom={touch}
+      minZoom={fitZoom * 0.92}
+      maxZoom={fitZoom * 2}
+      maxPolarAngle={Math.PI / 2.08}
+    />
+  ) : null
 }
 
 export function Scene({
@@ -41,9 +104,8 @@ export function Scene({
   target,
   width,
   height,
-  className = '',
-  badge,
-  hint = true
+  className,
+  badge
 }: {
   children: ReactNode
   label: string
@@ -51,19 +113,70 @@ export function Scene({
   target: Position
   width: number
   height: number
-  className?: string
+  className: string
   badge?: ReactNode
-  hint?: boolean
 }) {
+  const controls = useRef<Orbit>(null)
+  const hint = useId()
+  const touch = useSyncExternalStore(subscribeToPointer, hasTouchPointer)
+  const [rotating, setRotating] = useState(false)
+  const active = !touch || rotating
   const fallback = (
     <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-slate-200">
-      The 3D view requires WebGL. You can still use the playback controls and read each step.
+      This 3D view requires WebGL.
     </p>
   )
 
+  function moveCamera(event: KeyboardEvent<HTMLElement>) {
+    const orbit = controls.current
+    if (!orbit || event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey) return
+
+    const turn = Math.PI / 12
+    switch (event.key) {
+      case 'ArrowLeft':
+        orbit.setAzimuthalAngle(orbit.getAzimuthalAngle() + turn)
+        break
+      case 'ArrowRight':
+        orbit.setAzimuthalAngle(orbit.getAzimuthalAngle() - turn)
+        break
+      case 'ArrowUp':
+        orbit.setPolarAngle(orbit.getPolarAngle() + turn)
+        break
+      case 'ArrowDown':
+        orbit.setPolarAngle(orbit.getPolarAngle() - turn)
+        break
+      case '+':
+      case '=':
+      case '-': {
+        const camera = orbit.object
+        if (!(camera instanceof OrthographicCamera)) return
+        const factor = event.key === '-' ? 1 / 1.15 : 1.15
+        camera.zoom = MathUtils.clamp(camera.zoom * factor, orbit.minZoom, orbit.maxZoom)
+        camera.updateProjectionMatrix()
+        orbit.dispatchEvent({ type: 'change', target: orbit })
+        break
+      }
+      default:
+        return
+    }
+    event.preventDefault()
+  }
+
   return (
-    <figure className={`scene relative isolate overflow-hidden ${className}`} aria-label={label}>
-      <SceneBoundary fallback={fallback}>
+    <SceneBoundary
+      fallback={
+        <figure className={`scene relative isolate overflow-hidden ${className}`} aria-label={label}>
+          {fallback}
+        </figure>
+      }
+    >
+      <figure
+        className={`scene relative isolate overflow-hidden focus-visible:outline-offset-[-4px] focus-visible:outline-[#96e9ff] ${className}`}
+        aria-label={label}
+        aria-describedby={hint}
+        onKeyDown={moveCamera}
+        tabIndex={active ? 0 : undefined}
+      >
         <Canvas
           orthographic
           camera={{ position: [...position], near: 0.1, far: 100 }}
@@ -72,29 +185,39 @@ export function Scene({
           fallback={fallback}
           aria-hidden="true"
         >
-          <FitCamera width={width} height={height} />
+          <SceneCamera
+            width={width}
+            height={height}
+            target={target}
+            controls={controls}
+            active={active}
+            touch={touch}
+          />
           <ambientLight intensity={0.75} />
           <directionalLight position={[-4, 9, 7]} intensity={2.8} color="#e0ecff" />
           <directionalLight position={[8, 3, -5]} intensity={2} color="#7667ff" />
           <gridHelper args={[38, 34, '#303967', '#303967']} position={[0, -0.05, 0]} />
-          <OrbitControls
-            target={[...target]}
-            enablePan={false}
-            enableDamping
-            minZoom={14}
-            maxZoom={120}
-            maxPolarAngle={Math.PI / 2.08}
-          />
           {children}
         </Canvas>
-        {hint && (
-          <figcaption className="pointer-events-none absolute right-4 bottom-4 flex items-center gap-2 rounded-lg bg-[#12162c]/85 px-3 py-2 text-xs font-medium text-slate-200">
-            <Move3D size={15} aria-hidden="true" />
-            Drag to rotate
-          </figcaption>
-        )}
-      </SceneBoundary>
-      {badge && <div className="pointer-events-none absolute top-4 left-4">{badge}</div>}
-    </figure>
+        {badge && <div className="pointer-events-none absolute top-4 left-4">{badge}</div>}
+        <figcaption id={hint} className="pointer-events-none absolute right-4 bottom-4">
+          {touch ? (
+            <button
+              className="pointer-events-auto flex min-h-10 items-center gap-2 rounded-lg border border-white/20 bg-[#12162c] px-3 text-xs font-semibold text-white"
+              type="button"
+              onClick={() => setRotating((value) => !value)}
+            >
+              <Move3D size={15} aria-hidden="true" />
+              {rotating ? 'Done rotating' : 'Rotate scene'}
+            </button>
+          ) : (
+            <span className="flex items-center gap-2 rounded-lg bg-[#12162c]/85 px-3 py-2 text-xs font-medium text-slate-200">
+              <Move3D size={15} aria-hidden="true" />
+              Drag or use arrow keys to rotate<span className="sr-only">. Use plus or minus to zoom.</span>
+            </span>
+          )}
+        </figcaption>
+      </figure>
+    </SceneBoundary>
   )
 }

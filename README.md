@@ -1,13 +1,13 @@
 # Algorithm Visualizer
 
-Explore [ten classic algorithms in 3D](https://ofadiman.github.io/algorithms-visualizer/). Play, pause, step through, or rewind each run. Drag the scene to rotate it.
+Explore [ten classic algorithms in 3D](https://ofadiman.github.io/algorithms-visualizer/). Play, pause, step through, or rewind each run. Drag the scene or focus it and use the arrow keys to rotate. On a touchscreen, tap **Rotate scene** first.
 
 - **Sorting**. Quick Sort, Merge Sort, Heap Sort, Insertion Sort, Selection Sort, and Bubble Sort share one randomized dataset so you can compare them on the same input.
 - **Graph search**. Breadth-First Search, Depth-First Search, Dijkstra’s Algorithm, and A* Search run on weighted graph presets. Choose a start and goal, then follow the frontier, visit order, and final path.
 
 ## Develop
 
-Install [mise](https://mise.jdx.dev/), then run:
+Install mise before running these commands. [mise](https://mise.jdx.dev/)
 
 ```sh
 mise trust
