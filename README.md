@@ -5,24 +5,22 @@ Explore [ten classic algorithms in 3D](https://ofadiman.github.io/algorithms-vis
 - **Sorting**. Quick Sort, Merge Sort, Heap Sort, Insertion Sort, Selection Sort, and Bubble Sort share one randomized dataset so you can compare them on the same input.
 - **Graph search**. Breadth-First Search, Depth-First Search, Dijkstra’s Algorithm, and A* Search run on weighted graph presets. Choose a start and goal, then follow the frontier, visit order, and final path.
 
-## Develop
+## Screenshots
 
-Install mise before running these commands. [mise](https://mise.jdx.dev/)
+### Algorithm catalog
 
-```sh
-mise trust
-mise install
-mise exec -- pnpm install --frozen-lockfile
-mise exec -- pnpm dev
-```
+Each entry gives you a short explanation of the algorithm’s strategy before you open it.
 
-Vite serves the app at `/algorithms-visualizer/`. TanStack Router generates the route tree from `src/routes`.
+![Algorithm Visualizer home page with the 3D preview and all ten catalog entries](docs/screenshots/catalog.webp)
 
-```sh
-mise exec -- pnpm lint
-mise exec -- pnpm check-types
-mise exec -- pnpm test
-mise exec -- pnpm build
-```
+### Sorting playback
 
-GitHub Actions runs these checks on pull requests and pushes to `main`. Successful builds on `main` publish to GitHub Pages. Algorithm links use hash routing so they can be opened directly or refreshed on Pages.
+Bubble Sort highlights the two bars it’s comparing. The counters show the comparisons and swaps so far.
+
+![Bubble Sort paused on a comparison, with two amber bars and playback controls](docs/screenshots/bubble-sort.webp)
+
+### Weighted graph search
+
+On the weighted detour graph, Dijkstra’s Algorithm reaches the goal in four edges at a total cost of six.
+
+![Dijkstra’s Algorithm showing the lowest-cost path in green, with the visit order and total cost beside it](docs/screenshots/dijkstra.webp)
