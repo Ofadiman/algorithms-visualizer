@@ -8,6 +8,5 @@ export const messages = {
   headingEnd: "work.",
   description:
     "Run ten classic algorithms in 3D. Step through comparisons, swaps, and paths at your own pace.",
-  explore: "Explore algorithms",
   algorithms: "Algorithms",
 } as const;

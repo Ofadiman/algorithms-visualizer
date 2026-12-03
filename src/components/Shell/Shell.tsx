@@ -20,12 +20,6 @@ export function Shell(_props: ShellProps) {
             {messages.title}
           </Link>
           <nav aria-label={messages.navigation} className="flex items-center gap-4 sm:gap-6">
-            <Link
-              to="/"
-              className="hidden text-sm font-semibold text-muted hover:text-accent sm:inline"
-            >
-              {messages.algorithms}
-            </Link>
             <a
               className="flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-accent"
               href="https://github.com/Ofadiman/algorithms-visualizer"

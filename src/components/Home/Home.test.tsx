@@ -1,15 +1,13 @@
-import { fireEvent, screen, within } from "@testing-library/react";
-import { expect, it, vi } from "vitest";
+import { screen, within } from "@testing-library/react";
+import { expect, it } from "vitest";
 import { Home } from "./Home";
 import { renderWithRouter } from "../Workbench/Workbench.test-utils";
 
-it("offers all ten algorithms and focuses the catalog when exploring", async () => {
-  Element.prototype.scrollIntoView = vi.fn();
+it("offers direct links to all ten algorithms", async () => {
   renderWithRouter(<Home />);
-  fireEvent.click(await screen.findByRole("button", { name: "Explore algorithms" }));
-  const catalog = screen.getByRole("region", { name: "Algorithms" });
-  expect(document.activeElement).toBe(catalog);
+  const catalog = await screen.findByRole("region", { name: "Algorithms" });
   expect(within(catalog).getAllByRole("link")).toHaveLength(10);
+  expect(screen.queryByRole("button", { name: "Explore algorithms" })).toBeNull();
   expect(screen.getByRole("link", { name: /Quick Sort/ }).getAttribute("href")).toBe(
     "/sort/quick-sort",
   );
